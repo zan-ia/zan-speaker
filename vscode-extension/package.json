@@ -1,0 +1,112 @@
+{
+  "name": "zan-speaker-chat",
+  "displayName": "Zan Speaker — Audio Chat",
+  "description": "Gravação de áudio integrada ao Copilot Chat via MCP zan-speaker. Grave, transcreva e envie áudio como texto.",
+  "version": "1.0.0",
+  "publisher": "zan-ia",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zan-ia/zan-speaker"
+  },
+  "engines": {
+    "vscode": "^1.99.0"
+  },
+  "categories": [
+    "Chat",
+    "Other"
+  ],
+  "keywords": [
+    "audio",
+    "transcription",
+    "whisper",
+    "speech-to-text",
+    "voice",
+    "copilot"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "zan-speaker.recordAudio",
+        "title": "🎙️ Gravar Áudio (Transcrever)",
+        "category": "Zan Speaker",
+        "icon": "$(mic)"
+      },
+      {
+        "command": "zan-speaker.recordAndSendToChat",
+        "title": "🎙️ Gravar e Enviar para o Chat",
+        "category": "Zan Speaker",
+        "icon": "$(mic-filled)"
+      },
+      {
+        "command": "zan-speaker.transcribeFile",
+        "title": "📁 Transcrever Arquivo de Áudio",
+        "category": "Zan Speaker",
+        "icon": "$(file-media)"
+      }
+    ],
+    "chatParticipants": [
+      {
+        "id": "zan-speaker.transcriber",
+        "name": "transcriber",
+        "fullName": "Transcriber",
+        "description": "Transcreve áudio para texto. Use @transcriber <arquivo> ou apenas @transcriber para gravar do microfone. O áudio é transcrito via Whisper (zan-speaker MCP).",
+        "isSticky": true,
+        "commands": [
+          {
+            "name": "record",
+            "description": "Grava áudio do microfone e transcreve"
+          },
+          {
+            "name": "file",
+            "description": "Transcreve um arquivo de áudio existente"
+          }
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "Zan Speaker",
+      "properties": {
+        "zanSpeaker.serverUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:3000",
+          "description": "URL do servidor zan-speaker MCP"
+        },
+        "zanSpeaker.recordingCommand": {
+          "type": "string",
+          "default": "arecord",
+          "description": "Comando do sistema para gravar áudio (arecord, sox, ou ffmpeg)"
+        },
+        "zanSpeaker.recordingDevice": {
+          "type": "string",
+          "default": "default",
+          "description": "Dispositivo de gravação (default, plughw:0,0, etc.)"
+        },
+        "zanSpeaker.maxRecordingSeconds": {
+          "type": "number",
+          "default": 300,
+          "description": "Duração máxima de gravação em segundos"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "tsc -p ./tsconfig.json",
+    "watch": "tsc -watch -p ./tsconfig.json",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.99.0",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "node-record-lpcm16": "^1.0.1"
+  }
+}

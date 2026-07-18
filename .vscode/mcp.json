@@ -1,0 +1,15 @@
+{
+  "servers": {
+    "zan-speaker": {
+      "type": "http",
+      "url": "http://127.0.0.1:3000/mcp"
+    },
+    "Stitch": {
+      "type": "http",
+      "url": "https://stitch.googleapis.com/mcp",
+      "headers": {
+        "X-Goog-Api-Key": "AQ.Ab8RN6LFpS-7RbV7xkq4GBi_UxGYIzWjUBaWElVMyK8wt-cmog"
+      }
+    }
+  }
+}
